@@ -2,13 +2,31 @@ import Image from "next/image";
 
 const NEWS = [
   {
-    date: "06.11.2026",
-    kicker: "Bandcamp",
-    title: "Flowgeist [EVIGHET007]",
-    body: "The debut album is out on Evighet Records. Ten tracks, composed by Marco Bruno and Andrea Davide, from Molecules — with Zainab J Lascandri — to Meaningful Quest. The vinyl is a marbled heavyweight 12-inch, edition of 300, with bookmark and sticker. Digital in 24-bit.",
-    href: "https://flowgeist.bandcamp.com/album/flowgeist-evighet007",
-    label: "Listen on Bandcamp →",
-    image: "/news/evighet007.jpg",
+    date: "14.12.2026",
+    kicker: "FAZEmag",
+    title: "Flowgeist feiern Album-Debüt live in der Kantine am Berghain",
+    body: "Michael Scharsig on the sold-out debut at Kantine am Berghain, 1 November. Marco Bruno and Velvet May played the album live, with the record on sale that night, five days before the worldwide release. Alex Palmieri opened, Pareal crossed the room to the stage, and Zainab J Lascandri sang Molecules. 4C worked the short film live in TouchDesigner, then the film played in full. Photo by Vanessa Ruckh.",
+    href: "https://www.fazemag.de/flowgeist-feiern-album-debuet-live-in-der-kantine-am-berghain/",
+    label: "Read on FAZEmag →",
+    image: "/news/faze-kantine.jpg",
+  },
+  {
+    date: "11.12.2026",
+    kicker: "Groove",
+    title: "Groove.de - Motherboard: Dezember 2026",
+    body: "Frank P. Eckert’s December Motherboard hears the debut as trip-hop and post-punk taken into heavier ground than Bristol’s melancholic spirits. Bass and rhythms close to EBM and industrial, a near nu-metal guitar, a braindance breakbeat: a periscopic-psychedelic trip through the styles of past decades, possible only from today. Flowgeist, by Marco Bruno and Andrea Davide (Velvet May), is out 6 November on Evighet Records.",
+    href: "https://groove.de/2026/12/11/motherboard-dezember-2026/",
+    label: "Read on Groove →",
+    image: "/news/groove-motherboard.jpg",
+  },
+  {
+    date: "21.09.2026",
+    kicker: "Dork",
+    title: "Flowgeist have announced their self-titled debut album",
+    body: "Dork reports the debut: ten tracks out on 6 November via Evighet Records, digitally and on double vinyl. The launch show is at Kantine am Berghain on 1 November, with Alex P. Hybrid and Pareal Performance. Doors at 19:00. Words by Claire Jacobs.",
+    href: "https://readdork.com/news/flowgeist-self-titled-debut-album-9a71c765a4",
+    label: "Read on Dork →",
+    image: "/news/dork-page.png",
   },
   {
     date: "06.11.2026",
@@ -20,6 +38,25 @@ const NEWS = [
     image: "/berghain-logo.svg",
   },
   {
+    date: "01.2027",
+    kicker: "Beat",
+    title: "Beat.de - Musikschätze des Monats, 01/2027",
+    body: "In Beat 01/2027, Sascha Blach files the debut under Musikschätze des Monats and calls Flowgeist an interesting newcomer. The Berlin duo treats the music as a cinematic field: electro, rock, trip-hop, post-punk, industrial and breakbeat, pulled toward early American industrial rock. Dark, mystic and atmospheric, often driving, across ten tracks. Out on Evighet Records.",
+    href: "https://www.beat.de/",
+    label: "Read on Beat →",
+    image: "/news/beat-musikschaetze.png",
+    fit: "contain",
+  },
+  {
+    date: "06.11.2026",
+    kicker: "Bandcamp",
+    title: "Flowgeist [EVIGHET007]",
+    body: "The debut album is out on Evighet Records. Ten tracks, composed by Marco Bruno and Andrea Davide, from Molecules — with Zainab J Lascandri — to Meaningful Quest. The vinyl is a marbled heavyweight 12-inch, edition of 300, with bookmark and sticker. Digital in 24-bit.",
+    href: "https://flowgeist.bandcamp.com/album/flowgeist-evighet007",
+    label: "Listen on Bandcamp →",
+    image: "/news/evighet007.jpg",
+  },
+  {
     date: "17.10.2026",
     kicker: "FAZEmag",
     title: "Die Kunst der Mutation",
@@ -27,15 +64,6 @@ const NEWS = [
     href: "https://www.fazemag.de/flowgeist-die-kunst-der-mutation/",
     label: "Read on FAZEmag →",
     image: "/news/faze-mutation.jpg",
-  },
-  {
-    date: "21.09.2026",
-    kicker: "Dork",
-    title: "Flowgeist have announced their self-titled debut album",
-    body: "Dork reports the debut: ten tracks out on 6 November via Evighet Records, digitally and on double vinyl. The launch show is at Kantine am Berghain on 1 November, with Alex P. Hybrid and Pareal Performance. Doors at 19:00. Words by Claire Jacobs.",
-    href: "https://readdork.com/news/flowgeist-self-titled-debut-album-9a71c765a4",
-    label: "Read on Dork →",
-    image: "/news/dork-page.png",
   },
   {
     date: "10.10.2026",
@@ -93,7 +121,11 @@ export default function NewsSection({
                   alt={item.title}
                   fill
                   sizes="(min-width: 768px) 208px, 100vw"
-                  className="object-cover object-center"
+                  className={
+                    item.fit === "contain"
+                      ? "object-contain object-center"
+                      : "object-cover object-center"
+                  }
                 />
               )}
             </div>
